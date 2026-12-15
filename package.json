@@ -1,0 +1,26 @@
+{
+  "name": "sanshin-loop-full",
+  "version": "0.1.0",
+  "private": true,
+  "description": "沖縄・八重山民謡／琉球ポップスのシームレスループBGMをTypeScriptで合成するローカル環境",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/server.ts",
+    "render": "tsx src/cli.ts render",
+    "render:all": "tsx src/cli.ts render all",
+    "list": "tsx src/cli.ts list",
+    "samples": "tsx src/cli.ts samples",
+    "check": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "wavefile": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

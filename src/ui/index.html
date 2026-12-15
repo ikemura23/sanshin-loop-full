@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sanshin-loop-full 試聴室</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">三</span>
+      <div>
+        <h1>sanshin-loop-full 試聴室</h1>
+        <p class="sub">三線29音（A2〜D5）で作るシームレスループBGM</p>
+      </div>
+    </div>
+    <div id="sampleStatus" class="pill" title="samples/sanshin/ の状態">三線音源: 確認中…</div>
+  </header>
+
+  <main>
+    <section class="card song">
+      <label class="field">
+        <span>曲</span>
+        <select id="songSelect"></select>
+      </label>
+      <div id="songMeta" class="meta"></div>
+      <p id="songDesc" class="desc"></p>
+    </section>
+
+    <section class="card transport">
+      <button id="playBtn" class="play" disabled aria-label="再生">▶</button>
+      <div class="timeline">
+        <div class="bar-label"><span id="posLabel">— / —</span><span id="durLabel"></span></div>
+        <div id="progress" class="progress" title="クリックでその位置へ"><div id="progressFill"></div><div id="barTicks"></div></div>
+      </div>
+      <button id="seamBtn" class="ghost" disabled title="ループの継ぎ目の3秒前から再生">継ぎ目を確認</button>
+    </section>
+
+    <section class="card tempo">
+      <div class="tempo-row">
+        <span class="label">テンポ</span>
+        <button class="step" data-bpm="-5">−5</button>
+        <button class="step" data-bpm="-1">−1</button>
+        <input id="bpmSlider" type="range" min="50" max="200" step="1" value="120" />
+        <button class="step" data-bpm="1">＋1</button>
+        <button class="step" data-bpm="5">＋5</button>
+        <output id="bpmValue">120</output><span class="unit">BPM</span>
+        <button id="bpmReset" class="ghost" title="設計図のBPMに戻す">元に戻す</button>
+      </div>
+      <p class="hint">スライダーを離すと自動で再レンダリングします（output/ のWAVも上書き）。</p>
+    </section>
+
+    <section class="card mixer">
+      <div class="mixer-head">
+        <h2>トラック</h2>
+        <div class="actions">
+          <button id="exportBtn" class="ghost" disabled>このミックスでWAV書き出し</button>
+        </div>
+      </div>
+      <div id="strips" class="strips"></div>
+    </section>
+
+    <section class="card files">
+      <h2>ファイル</h2>
+      <div id="fileLinks" class="links"></div>
+      <ul id="warnings" class="warnings"></ul>
+    </section>
+  </main>
+
+  <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busyText">レンダリング中…</span></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
